@@ -1,32 +1,18 @@
 const rl = @import("raylib");
+const std = @import("std");
+const bufferReader = @import("bufferReader.zig").bufferReader;
 
-pub fn main() anyerror!void {
-    // Initialization
-    //--------------------------------------------------------------------------------------
-    const screenWidth = 800;
-    const screenHeight = 450;
+pub fn main(init: std.process.Init) !void {
+    const io = init.io;
+    const allocator = init.arena.allocator(); // o el allocator que uses
 
-    rl.initWindow(screenWidth, screenHeight, "raylib-zig [core] example - basic window");
-    defer rl.closeWindow(); // Close window and OpenGL context
+    const content = try bufferReader(io, allocator, "levels/level1.txt");
+    defer allocator.free(content);
 
-    rl.setTargetFPS(60); // Set our game to run at 60 frames-per-second
-    //--------------------------------------------------------------------------------------
+    // Imprimimos el contenido del archivo en la consola
+    std.debug.print("Contenido del archivo:\n{s}\n", .{content});
+    // imprimir el contenido del archivo en la consola como string
+    // std.debug.print("Contenido del archivo: {s}\n", .{content});
+    //std.debug.print("Contenido del archivo:\n{any}\n", .{content});
 
-    // Main game loop
-    while (!rl.windowShouldClose()) { // Detect window close button or ESC key
-        // Update
-        //----------------------------------------------------------------------------------
-        // TODO: Update your variables here
-        //----------------------------------------------------------------------------------
-
-        // Draw
-        //----------------------------------------------------------------------------------
-        rl.beginDrawing();
-        defer rl.endDrawing();
-
-        rl.clearBackground(.white);
-
-        rl.drawText("Congrats! You created your first window!", 190, 200, 20, .light_gray);
-        //----------------------------------------------------------------------------------
-    }
 }
