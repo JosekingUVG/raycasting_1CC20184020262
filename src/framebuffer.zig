@@ -1,3 +1,4 @@
+const std = @import("std");
 const rl = @import("raylib");
 
 /// ======================
@@ -25,7 +26,15 @@ pub const Framebuffer = struct {
     background_color: rl.Color,
 
     /// Constructor
-    pub fn init(width: i32, height: i32, background: rl.Color) Framebuffer {
+    pub fn init(
+        allocator: std.mem.Allocator,
+        width: i32,
+        height: i32,
+    ) !Framebuffer {
+        _ = allocator;
+
+        const background = rl.Color.black;
+
         return .{
             .width = width,
             .height = height,
@@ -36,7 +45,9 @@ pub const Framebuffer = struct {
     }
 
     /// Liberar memoria
-    pub fn deinit(self: *Framebuffer) void {
+    pub fn deinit(self: *Framebuffer, allocator: std.mem.Allocator) void {
+        _ = allocator;
+
         if (self.texture) |texture| {
             rl.unloadTexture(texture);
         }
@@ -45,8 +56,9 @@ pub const Framebuffer = struct {
     }
 
     /// Borra completamente el framebuffer
-    pub fn clear(self: *Framebuffer) void {
-        self.image.clearBackground(self.background_color);
+    pub fn clear(self: *Framebuffer, color: rl.Color) void {
+        self.background_color = color;
+        self.image.clearBackground(color);
 
         if (self.texture) |texture| {
             rl.unloadTexture(texture);
@@ -138,6 +150,31 @@ pub const Framebuffer = struct {
         }
     }
 
+    //dibuja rectangulos
+    pub fn drawRectangle(
+        self: *Framebuffer,
+        position: Vec2,
+        width: i32,
+        height: i32,
+        color: rl.Color,
+    ) void {
+        var y: i32 = 0;
+
+        while (y < height) : (y += 1) {
+            var x: i32 = 0;
+
+            while (x < width) : (x += 1) {
+                self.drawPixel(
+                    .{
+                        .x = position.x + x,
+                        .y = position.y + y,
+                    },
+                    color,
+                );
+            }
+        }
+    }
+
     /// Convierte la imagen en textura
     pub fn swap(self: *Framebuffer) !void {
         if (self.texture) |texture| {
@@ -150,6 +187,12 @@ pub const Framebuffer = struct {
 
     /// Muestra el framebuffer en pantalla
     pub fn render(self: *Framebuffer) void {
+        if (self.texture) |texture| {
+            rl.unloadTexture(texture);
+        }
+
+        self.texture = rl.loadTextureFromImage(self.image) catch null;
+
         if (self.texture) |texture| {
             rl.drawTexture(
                 texture,
