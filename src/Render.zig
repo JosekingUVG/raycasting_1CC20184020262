@@ -163,14 +163,14 @@ fn colorFromStyle(style: CellStyle) ?rl.Color {
         .wall_accent => rl.Color.red,
 
         // Paredes que combinan ambos estilos
-        .wall_accent_primary => rl.Color.orange,
-        .wall_primary_accent => rl.Color.pink,
+        .wall_accent_primary => rl.Color.red,
+        .wall_primary_accent => rl.Color.red,
 
         // Señalización
-        .wall_index_sign => rl.Color.yellow,
-        .wall_large_sign_left => rl.Color.blue,
-        .wall_large_sign_center => rl.Color.sky_blue,
-        .wall_large_sign_right => rl.Color.dark_blue,
+        .wall_index_sign => rl.Color.red,
+        .wall_large_sign_left => rl.Color.red,
+        .wall_large_sign_center => rl.Color.red,
+        .wall_large_sign_right => rl.Color.red,
 
         // Elementos arquitectónicos
         .window => rl.Color.sky_blue,
