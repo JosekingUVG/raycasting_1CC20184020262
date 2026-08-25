@@ -17,6 +17,13 @@ pub const Player = struct {
     /// Ángulo hacia el que mira el jugador, en radianes.
     angle: f32,
 
+    /// Campo de visión del jugador, en radianes.
+    ///
+    /// Lo usan tanto el minimapa (para dibujar el abanico de
+    /// rayos) como la vista 3D (para repartir una columna de
+    /// pantalla por cada rayo dentro de este ángulo).
+    fov: f32,
+
     /// Radio del jugador usado para las colisiones contra paredes.
     radius: f32,
 
@@ -44,6 +51,7 @@ pub const Player = struct {
             .x = (@as(f32, @floatFromInt(map.spawn_x)) + 0.5) * tile,
             .y = (@as(f32, @floatFromInt(map.spawn_y)) + 0.5) * tile,
             .angle = -std.math.pi / 2.0, // Mirando "hacia arriba".
+            .fov = std.math.pi / 3.0, // 60 grados.
             .radius = tile * 0.3,
             .move_speed = tile * 4.0,
             .rot_speed = std.math.pi,

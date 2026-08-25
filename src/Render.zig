@@ -2,7 +2,9 @@ const rl = @import("raylib");
 
 const map_module = @import("map.zig");
 const framebuffer_module = @import("framebuffer.zig");
-const player_module = @import("Player.zig");
+const player_module = @import("player.zig");
+const raycaster_module = @import("raycaster.zig");
+const config_module = @import("config.zig");
 
 const Map = map_module.Map;
 const Cell = map_module.Cell;
@@ -11,6 +13,11 @@ const CellStyle = map_module.CellStyle;
 
 const Framebuffer = framebuffer_module.Framebuffer;
 const Player = player_module.Player;
+
+const Raycaster = raycaster_module.Raycaster;
+const HitSide = raycaster_module.HitSide;
+
+const Config = config_module.Config;
 
 pub const Renderer = struct {
     /// Tamaño en píxeles de una celda del mapa.
@@ -158,6 +165,121 @@ pub const Renderer = struct {
             rl.Color.red,
         );
     }
+
+    /// Dibujar la vista 3D simulada del jugador: se lanza un rayo
+    /// por cada columna de la pantalla y se dibuja como una línea
+    /// vertical cuya altura depende de la distancia hasta la
+    /// pared golpeada. Es la clásica técnica de raycasting al
+    /// estilo Wolfenstein 3D.
+    pub fn renderView3D(
+        self: *const Renderer,
+        framebuffer: *Framebuffer,
+        map: *const Map,
+        player: *const Player,
+        raycaster: *const Raycaster,
+    ) void {
+        _ = self;
+
+        const screen_width = framebuffer.width;
+        const screen_height = framebuffer.height;
+        const horizon = @divTrunc(screen_height, 2);
+
+        // -----------------------------------------------------
+        // 1. Techo y suelo
+        // -----------------------------------------------------
+
+        framebuffer.drawRectangle(
+            .{ .x = 0, .y = 0 },
+            screen_width,
+            horizon,
+            rl.Color.dark_blue,
+        );
+
+        framebuffer.drawRectangle(
+            .{ .x = 0, .y = horizon },
+            screen_width,
+            screen_height - horizon,
+            rl.Color.dark_brown,
+        );
+
+        // -----------------------------------------------------
+        // 2. Distancia al plano de proyección
+        // -----------------------------------------------------
+
+        const projection_plane_distance =
+            (@as(f32, @floatFromInt(screen_width)) / 2.0) /
+            @tan(player.fov / 2.0);
+
+        const half_fov = player.fov / 2.0;
+
+        // -----------------------------------------------------
+        // 3. Un rayo por columna de pantalla
+        // -----------------------------------------------------
+
+        var screen_x: i32 = 0;
+
+        while (screen_x < screen_width) : (screen_x += 1) {
+            const camera_x =
+                @as(f32, @floatFromInt(screen_x)) /
+                @as(f32, @floatFromInt(screen_width));
+
+            const ray_angle =
+                player.angle - half_fov + camera_x * player.fov;
+
+            const hit = raycaster.castRay(
+                map,
+                player.x,
+                player.y,
+                ray_angle,
+            );
+
+            if (!hit.hit) {
+                continue;
+            }
+
+            // -------------------------------------------------
+            // 4. Corregir el efecto de ojo de pez
+            // -------------------------------------------------
+
+            const corrected_distance =
+                hit.distance * @cos(ray_angle - player.angle);
+
+            const safe_distance = @max(corrected_distance, 0.001);
+
+            // -------------------------------------------------
+            // 5. Altura de la pared en esta columna
+            // -------------------------------------------------
+
+            var wall_height = projection_plane_distance / safe_distance;
+
+            const max_height: f32 =
+                @as(f32, @floatFromInt(screen_height)) *
+                Config.max_wall_height_ratio;
+
+            wall_height = @min(wall_height, max_height);
+
+            const wall_height_i32: i32 = @intFromFloat(wall_height);
+
+            const wall_top =
+                horizon - @divTrunc(wall_height_i32, 2);
+
+            const wall_bottom =
+                horizon + @divTrunc(wall_height_i32, 2);
+
+            // -------------------------------------------------
+            // 6. Color según el tipo de celda y la cara golpeada
+            // -------------------------------------------------
+
+            const wall_color = colorFromHit(hit.tile_type, hit.side);
+
+            framebuffer.drawRectangle(
+                .{ .x = screen_x, .y = wall_top },
+                1,
+                wall_bottom - wall_top,
+                wall_color,
+            );
+        }
+    }
 };
 
 /// Dibujar temporalmente una celda utilizando un color.
@@ -199,6 +321,49 @@ fn colorFromCell(cell: Cell) ?rl.Color {
         .player_spawn => rl.Color.green,
 
         else => colorFromStyle(cell.style),
+    };
+}
+
+/// Color base de una pared golpeada por un rayo, según el tipo
+/// de celda. A diferencia de `colorFromStyle`, esta función solo
+/// conoce el `CellType` (que es lo que expone `RayHit`), no el
+/// `CellStyle` detallado de `renderMap`.
+fn baseColorFromCellType(cell_type: CellType) rl.Color {
+    return switch (cell_type) {
+        .wall => rl.Color.white,
+        .window => rl.Color.sky_blue,
+        .door => rl.Color.brown,
+        .elevator => rl.Color.gray,
+
+        // Estas celdas no deberían ser golpeadas por un rayo
+        // (no son sólidas), pero se cubre el caso por seguridad.
+        .empty, .floor, .player_spawn => rl.Color.magenta,
+    };
+}
+
+/// Oscurecer un color a la mitad de su brillo.
+///
+/// Se usa para diferenciar las caras "horizontales" de las
+/// "verticales" en la vista 3D, un truco clásico de raycasting
+/// para reforzar la sensación de profundidad sin necesitar
+/// iluminación real.
+fn darken(color: rl.Color) rl.Color {
+    return .{
+        .r = color.r / 2,
+        .g = color.g / 2,
+        .b = color.b / 2,
+        .a = color.a,
+    };
+}
+
+/// Color final de una columna de pared en la vista 3D, combinando
+/// el tipo de celda golpeada con la cara que golpeó el rayo.
+fn colorFromHit(cell_type: CellType, side: HitSide) rl.Color {
+    const base_color = baseColorFromCellType(cell_type);
+
+    return switch (side) {
+        .vertical => base_color,
+        .horizontal => darken(base_color),
     };
 }
 
