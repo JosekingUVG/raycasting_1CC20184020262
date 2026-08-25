@@ -2,6 +2,7 @@ const rl = @import("raylib");
 
 const map_module = @import("map.zig");
 const framebuffer_module = @import("framebuffer.zig");
+const player_module = @import("Player.zig");
 
 const Map = map_module.Map;
 const Cell = map_module.Cell;
@@ -9,6 +10,7 @@ const CellType = map_module.CellType;
 const CellStyle = map_module.CellStyle;
 
 const Framebuffer = framebuffer_module.Framebuffer;
+const Player = player_module.Player;
 
 pub const Renderer = struct {
     /// Tamaño en píxeles de una celda del mapa.
@@ -104,6 +106,56 @@ pub const Renderer = struct {
             pixel_x,
             pixel_y,
             self.tile_size,
+        );
+    }
+
+    /// Dibujar al jugador sobre el mapa: un cuerpo (círculo
+    /// aproximado con un pequeño cuadrado) y una línea que indica
+    /// hacia dónde está mirando.
+    pub fn renderPlayer(
+        self: *const Renderer,
+        framebuffer: *Framebuffer,
+        player: *const Player,
+    ) void {
+        const pixel_x: i32 =
+            self.offset_x + @as(i32, @intFromFloat(player.x));
+
+        const pixel_y: i32 =
+            self.offset_y + @as(i32, @intFromFloat(player.y));
+
+        // -----------------------------------------
+        // Cuerpo del jugador
+        // -----------------------------------------
+
+        const body_radius: i32 = @intFromFloat(@max(player.radius, 2.0));
+
+        framebuffer.drawRectangle(
+            .{
+                .x = pixel_x - body_radius,
+                .y = pixel_y - body_radius,
+            },
+            body_radius * 2,
+            body_radius * 2,
+            rl.Color.blue,
+        );
+
+        // -----------------------------------------
+        // Línea de dirección
+        // -----------------------------------------
+
+        const direction_length: f32 =
+            @as(f32, @floatFromInt(self.tile_size)) * 1.5;
+
+        const direction_x =
+            pixel_x + @as(i32, @intFromFloat(@cos(player.angle) * direction_length));
+
+        const direction_y =
+            pixel_y + @as(i32, @intFromFloat(@sin(player.angle) * direction_length));
+
+        framebuffer.drawLine(
+            .{ .x = pixel_x, .y = pixel_y },
+            .{ .x = direction_x, .y = direction_y },
+            rl.Color.red,
         );
     }
 };

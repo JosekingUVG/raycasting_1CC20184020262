@@ -39,6 +39,14 @@ pub const Map = struct {
     height: usize,
     cells: []Cell,
 
+    /// Coordenadas de celda (columna, fila) donde el jugador
+    /// debe aparecer al iniciar el nivel.
+    ///
+    /// Si el mapa no contiene ningún carácter 'P', se usa (0, 0)
+    /// como valor por defecto.
+    spawn_x: usize,
+    spawn_y: usize,
+
     pub fn init(
         allocator: std.mem.Allocator,
         content: []const u8,
@@ -105,6 +113,10 @@ pub const Map = struct {
         );
 
         var cell_index: usize = 0;
+        var row: usize = 0;
+
+        var spawn_x: usize = 0;
+        var spawn_y: usize = 0;
 
         while (lines.next()) |raw_line| {
             const line = std.mem.trimEnd(
@@ -113,16 +125,27 @@ pub const Map = struct {
                 "\r",
             );
 
-            for (line) |character| {
-                cells[cell_index] = try cellFromChar(character);
+            for (line, 0..) |character, column| {
+                const cell = try cellFromChar(character);
+                cells[cell_index] = cell;
+
+                if (cell.cell_type == .player_spawn) {
+                    spawn_x = column;
+                    spawn_y = row;
+                }
+
                 cell_index += 1;
             }
+
+            row += 1;
         }
 
         return .{
             .width = width,
             .height = height,
             .cells = cells,
+            .spawn_x = spawn_x,
+            .spawn_y = spawn_y,
         };
     }
 
@@ -131,6 +154,58 @@ pub const Map = struct {
         allocator: std.mem.Allocator,
     ) void {
         allocator.free(self.cells);
+    }
+
+    /// Obtener la celda en la coordenada (x, y) del mapa.
+    ///
+    /// Retorna `null` si la coordenada está fuera de los
+    /// límites del mapa.
+    pub fn getCell(
+        self: *const Map,
+        x: i32,
+        y: i32,
+    ) ?Cell {
+        if (x < 0 or y < 0) {
+            return null;
+        }
+
+        const ux: usize = @intCast(x);
+        const uy: usize = @intCast(y);
+
+        if (ux >= self.width or uy >= self.height) {
+            return null;
+        }
+
+        return self.cells[uy * self.width + ux];
+    }
+
+    /// Indica si la celda (x, y) bloquea el paso del jugador.
+    ///
+    /// Cualquier coordenada fuera del mapa se considera sólida,
+    /// así el jugador nunca puede salir de los límites del nivel.
+    pub fn isSolid(
+        self: *const Map,
+        x: i32,
+        y: i32,
+    ) bool {
+        const cell = self.getCell(x, y) orelse return true;
+
+        return switch (cell.cell_type) {
+            .wall, .window => true,
+            .empty, .floor, .door, .elevator, .player_spawn => false,
+        };
+    }
+
+    /// Indica si la celda (x, y) es transitable por el jugador.
+    ///
+    /// Es simplemente la negación de `isSolid`, expuesta por
+    /// claridad semántica en quien la consuma (p. ej. `player.zig`).
+    pub fn isWalkable(
+        self: *const Map,
+        x: i32,
+        y: i32,
+    ) bool {
+        return !self.isSolid(x, y);
     }
 };
 

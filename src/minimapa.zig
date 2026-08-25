@@ -5,6 +5,8 @@ const bufferReader = @import("bufferReader.zig").bufferReader;
 const Map = @import("map.zig").Map;
 const Framebuffer = @import("framebuffer.zig").Framebuffer;
 const Renderer = @import("Render.zig").Renderer;
+const Player = @import("Player.zig").Player;
+const Raycaster = @import("Raycaster.zig").Raycaster;
 
 /// Ejecuta el visualizador del minimapa completo:
 /// carga el mapa, abre la ventana, y corre el ciclo principal
@@ -83,10 +85,25 @@ pub fn run(init: std.process.Init) !void {
     renderer.setOffset(0, 0);
 
     // ---------------------------------------------------------
-    // 6. Ciclo principal
+    // 6. Crear jugador y raycaster
+    // ---------------------------------------------------------
+
+    var player = Player.init(&map, tile_size);
+    const raycaster = Raycaster.init(tile_size);
+
+    // ---------------------------------------------------------
+    // 7. Ciclo principal
     // ---------------------------------------------------------
 
     while (!rl.windowShouldClose()) {
+        const delta_time = rl.getFrameTime();
+
+        // Procesar entrada del jugador y resolver colisiones.
+        player.update(
+            &map,
+            delta_time,
+        );
+
         // Limpiamos el framebuffer antes de volver a dibujar.
         framebuffer.clear(rl.Color.black);
 
@@ -94,6 +111,19 @@ pub fn run(init: std.process.Init) !void {
         renderer.renderMap(
             &framebuffer,
             &map,
+        );
+
+        // El Raycaster dibuja los rayos del campo de visión.
+        raycaster.castAndRender(
+            &framebuffer,
+            &map,
+            &player,
+        );
+
+        // Dibujar al jugador encima del mapa y los rayos.
+        renderer.renderPlayer(
+            &framebuffer,
+            &player,
         );
 
         // Mostrar el framebuffer dentro de la ventana.
