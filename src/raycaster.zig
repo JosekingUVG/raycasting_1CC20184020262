@@ -167,7 +167,7 @@ pub const Raycaster = struct {
                 side = .horizontal;
             }
 
-            if (map.isSolid(map_x, map_y)) {
+            if (map.blocksRay(map_x, map_y)) {
                 hit_wall = true;
                 break;
             }

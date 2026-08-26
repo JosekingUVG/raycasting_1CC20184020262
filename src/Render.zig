@@ -1,3 +1,4 @@
+const std = @import("std");
 const rl = @import("raylib");
 
 const map_module = @import("map.zig");
@@ -15,12 +16,16 @@ const Framebuffer = framebuffer_module.Framebuffer;
 const Player = player_module.Player;
 
 const Raycaster = raycaster_module.Raycaster;
+const RayHit = raycaster_module.RayHit;
 const HitSide = raycaster_module.HitSide;
 
 const Config = config_module.Config;
 
 const colors_module = @import("colors.zig");
 const Colors = colors_module.Colors;
+
+const textures_module = @import("textures.zig");
+const Textures = textures_module.Textures;
 
 pub const Renderer = struct {
     /// Tamaño en píxeles de una celda del mapa.
@@ -180,6 +185,7 @@ pub const Renderer = struct {
         map: *const Map,
         player: *const Player,
         raycaster: *const Raycaster,
+        textures: *const Textures,
     ) void {
         _ = self;
 
@@ -270,20 +276,135 @@ pub const Renderer = struct {
                 horizon + @divTrunc(wall_height_i32, 2);
 
             // -------------------------------------------------
-            // 6. Color según el tipo de celda y la cara golpeada
+            // 6. Textura (o color de respaldo) según la celda
+            //    golpeada y la cara que golpeó el rayo
             // -------------------------------------------------
 
-            const wall_color = colorFromHit(hit.tile_type, hit.side);
+            const hit_cell = map.getCell(hit.map_x, hit.map_y);
+            const appearance = if (hit_cell) |cell|
+                cell.appearance
+            else
+                Appearance.wall_primary;
 
-            framebuffer.drawRectangle(
-                .{ .x = screen_x, .y = wall_top },
-                1,
-                wall_bottom - wall_top,
-                wall_color,
-            );
+            if (textures.imageFor(appearance)) |image| {
+                drawTexturedWallColumn(
+                    framebuffer,
+                    image,
+                    raycaster.tile_size,
+                    screen_x,
+                    wall_top,
+                    wall_bottom,
+                    hit,
+                );
+            } else {
+                const wall_color = colorFromHit(hit.tile_type, hit.side);
+
+                framebuffer.drawRectangle(
+                    .{ .x = screen_x, .y = wall_top },
+                    1,
+                    wall_bottom - wall_top,
+                    wall_color,
+                );
+            }
         }
     }
 };
+
+/// Dibujar una columna de pared texturizada.
+///
+/// Es el equivalente "con textura" de dibujar un rectángulo de un
+/// color plano: en vez de un solo color, se recorre pixel por
+/// pixel muestreando la imagen de la pared.
+///
+/// - La coordenada horizontal de la textura (`tex_x`) es fija
+///   para toda la columna: depende de en qué punto exacto de la
+///   cara de la pared golpeó el rayo (`hit.hit_x`/`hit.hit_y`),
+///   no de en qué píxel de pantalla estamos.
+/// - La coordenada vertical (`tex_y`) sí cambia en cada píxel:
+///   recorre la imagen de arriba a abajo a medida que bajamos por
+///   la columna, sin importar cuán alta o baja se dibuje.
+fn drawTexturedWallColumn(
+    framebuffer: *Framebuffer,
+    image: rl.Image,
+    tile_size: i32,
+    screen_x: i32,
+    wall_top: i32,
+    wall_bottom: i32,
+    hit: RayHit,
+) void {
+    const column_height = wall_bottom - wall_top;
+
+    if (column_height <= 0) {
+        return;
+    }
+
+    // -------------------------------------------------------
+    // Coordenada horizontal de textura (u)
+    // -------------------------------------------------------
+    //
+    // Si el rayo golpeó una cara "vertical" (los lados
+    // izquierdo/derecho de una celda), lo que varía a lo largo de
+    // esa pared es la coordenada Y del impacto. Si golpeó una
+    // cara "horizontal" (arriba/abajo), lo que varía es la X.
+
+    const tile: f32 = @floatFromInt(tile_size);
+
+    const wall_coord = switch (hit.side) {
+        .vertical => hit.hit_y / tile,
+        .horizontal => hit.hit_x / tile,
+    };
+
+    // Parte fraccionaria: en qué punto (0.0 a 1.0) de la celda
+    // golpeada cayó el rayo.
+    const wall_fraction = wall_coord - @floor(wall_coord);
+
+    const image_width_f: f32 = @floatFromInt(image.width);
+    const image_height_f: f32 = @floatFromInt(image.height);
+
+    const tex_x = clampInt(
+        @as(i32, @intFromFloat(wall_fraction * image_width_f)),
+        0,
+        image.width - 1,
+    );
+
+    // -------------------------------------------------------
+    // Recorrer la columna de pantalla, muestreando una fila de
+    // textura distinta por cada píxel.
+    // -------------------------------------------------------
+
+    const column_height_f: f32 = @floatFromInt(column_height);
+
+    var y: i32 = wall_top;
+
+    while (y < wall_bottom) : (y += 1) {
+        const progress: f32 =
+            @as(f32, @floatFromInt(y - wall_top)) / column_height_f;
+
+        const tex_y = clampInt(
+            @as(i32, @intFromFloat(progress * image_height_f)),
+            0,
+            image.height - 1,
+        );
+
+        var color = image.getColor(tex_x, tex_y);
+
+        // Mismo truco que con los colores planos: oscurecer la
+        // cara horizontal para reforzar la sensación de
+        // profundidad.
+        if (hit.side == .horizontal) {
+            color = darken(color);
+        }
+
+        framebuffer.drawPixel(
+            .{ .x = screen_x, .y = y },
+            color,
+        );
+    }
+}
+
+fn clampInt(value: i32, min: i32, max: i32) i32 {
+    return std.math.clamp(value, min, max);
+}
 
 /// Dibujar temporalmente una celda utilizando un color.
 ///

@@ -8,6 +8,7 @@ const Renderer = @import("Render.zig").Renderer;
 const Player = @import("player.zig").Player;
 const Raycaster = @import("raycaster.zig").Raycaster;
 const Config = @import("config.zig").Config;
+const Textures = @import("textures.zig").Textures;
 
 /// Ejecuta el visualizador del minimapa completo:
 /// carga el mapa, abre la ventana, y corre el ciclo principal
@@ -111,6 +112,13 @@ pub fn run(init: std.process.Init) !void {
     var player = Player.init(&map, tile_size);
     const raycaster = Raycaster.init(tile_size);
 
+    // Texturas de pared de la arena actual, cargadas una sola vez
+    // al iniciar. `renderView3D` las usa para dibujar cada
+    // columna de pared; si una apariencia todavía no tiene arte
+    // propio, cae de vuelta a un color plano (ver textures.zig).
+    var textures = try Textures.init();
+    defer textures.deinit();
+
     // ---------------------------------------------------------
     // 7. Ciclo principal
     // ---------------------------------------------------------
@@ -177,6 +185,7 @@ pub fn run(init: std.process.Init) !void {
                 &map,
                 &player,
                 &raycaster,
+                &textures,
             );
         }
 

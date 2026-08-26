@@ -33,7 +33,7 @@ pub const Config = struct {
 
     /// Cuántas veces más grande es la ventana en modo 3D respecto
     /// a la ventana del minimapa 2D. 2 = el doble de ancho y alto.
-    pub const view3d_scale: i32 = 2;
+    pub const view3d_scale: i32 = 3;
 
     // -----------------------------------------------------------
     // Cámara / campo de visión
@@ -52,7 +52,7 @@ pub const Config = struct {
     /// Bajar este valor reduce cuánto "ve" el jugador: los rayos
     /// se rinden antes y las paredes lejanas dejan de dibujarse,
     /// como una niebla que corta la visión.
-    pub const ray_max_distance_tiles: f32 = 10.0;
+    pub const ray_max_distance_tiles: f32 = 3.0;
 
     /// Cantidad de rayos dibujados sobre el minimapa 2D.
     ///
@@ -84,7 +84,7 @@ pub const Config = struct {
     ///
     /// 0.8 = como mucho 80% pared, dejando siempre al menos un
     /// 20% repartido entre techo y suelo (10% arriba, 10% abajo).
-    pub const max_wall_height_ratio: f32 = 0.8;
+    pub const max_wall_height_ratio: f32 = 1.0;
 
     // -----------------------------------------------------------
     // Helpers
