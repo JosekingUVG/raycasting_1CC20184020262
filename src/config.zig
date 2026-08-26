@@ -44,7 +44,7 @@ pub const Config = struct {
     /// Un valor más chico angosta el "cono" de visión, tanto en
     /// el abanico de rayos del minimapa como en cuánto se alcanza
     /// a ver a los costados en la vista 3D.
-    pub const fov_degrees: f32 = 40.0;
+    pub const fov_degrees: f32 = 50.0;
 
     /// Distancia máxima que puede recorrer un rayo, en celdas del
     /// mapa (no en píxeles, para que no dependa de `tile_size`).
@@ -52,7 +52,7 @@ pub const Config = struct {
     /// Bajar este valor reduce cuánto "ve" el jugador: los rayos
     /// se rinden antes y las paredes lejanas dejan de dibujarse,
     /// como una niebla que corta la visión.
-    pub const ray_max_distance_tiles: f32 = 5.0;
+    pub const ray_max_distance_tiles: f32 = 10.0;
 
     /// Cantidad de rayos dibujados sobre el minimapa 2D.
     ///
@@ -65,10 +65,10 @@ pub const Config = struct {
     // -----------------------------------------------------------
 
     /// Velocidad de movimiento, en celdas del mapa por segundo.
-    pub const player_move_speed_tiles_per_second: f32 = 1.0;
+    pub const player_move_speed_tiles_per_second: f32 = 3.0;
 
     /// Velocidad de rotación, en grados por segundo.
-    pub const player_rot_speed_degrees_per_second: f32 = 90.0;
+    pub const player_rot_speed_degrees_per_second: f32 = 120.0;
 
     /// Radio de colisión del jugador, como fracción del tamaño de
     /// una celda (0.3 = 30% de una celda).
@@ -84,7 +84,7 @@ pub const Config = struct {
     ///
     /// 0.8 = como mucho 80% pared, dejando siempre al menos un
     /// 20% repartido entre techo y suelo (10% arriba, 10% abajo).
-    pub const max_wall_height_ratio: f32 = 0.95;
+    pub const max_wall_height_ratio: f32 = 0.8;
 
     // -----------------------------------------------------------
     // Helpers

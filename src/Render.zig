@@ -9,7 +9,7 @@ const config_module = @import("config.zig");
 const Map = map_module.Map;
 const Cell = map_module.Cell;
 const CellType = map_module.CellType;
-const CellStyle = map_module.CellStyle;
+const Appearance = map_module.Appearance;
 
 const Framebuffer = framebuffer_module.Framebuffer;
 const Player = player_module.Player;
@@ -18,6 +18,9 @@ const Raycaster = raycaster_module.Raycaster;
 const HitSide = raycaster_module.HitSide;
 
 const Config = config_module.Config;
+
+const colors_module = @import("colors.zig");
+const Colors = colors_module.Colors;
 
 pub const Renderer = struct {
     /// Tamaño en píxeles de una celda del mapa.
@@ -143,7 +146,7 @@ pub const Renderer = struct {
             },
             body_radius * 2,
             body_radius * 2,
-            rl.Color.blue,
+            Colors.player_body_2d,
         );
 
         // -----------------------------------------
@@ -162,7 +165,7 @@ pub const Renderer = struct {
         framebuffer.drawLine(
             .{ .x = pixel_x, .y = pixel_y },
             .{ .x = direction_x, .y = direction_y },
-            rl.Color.red,
+            Colors.player_direction_2d,
         );
     }
 
@@ -192,14 +195,14 @@ pub const Renderer = struct {
             .{ .x = 0, .y = 0 },
             screen_width,
             horizon,
-            rl.Color.dark_blue,
+            Colors.ceiling_3d,
         );
 
         framebuffer.drawRectangle(
             .{ .x = 0, .y = horizon },
             screen_width,
             screen_height - horizon,
-            rl.Color.dark_brown,
+            Colors.floor_3d,
         );
 
         // -----------------------------------------------------
@@ -318,40 +321,41 @@ fn colorFromCell(cell: Cell) ?rl.Color {
     return switch (cell.cell_type) {
         .empty => null,
 
-        .player_spawn => rl.Color.green,
+        .player_spawn => Colors.player_spawn_2d,
 
-        else => colorFromStyle(cell.style),
+        else => colorFromAppearance(cell.appearance),
     };
 }
 
 /// Color base de una pared golpeada por un rayo, según el tipo
-/// de celda. A diferencia de `colorFromStyle`, esta función solo
+/// de celda. A diferencia de `colorFromAppearance`, esta función solo
 /// conoce el `CellType` (que es lo que expone `RayHit`), no el
-/// `CellStyle` detallado de `renderMap`.
+/// `Appearance` detallado de `renderMap`.
 fn baseColorFromCellType(cell_type: CellType) rl.Color {
     return switch (cell_type) {
-        .wall => rl.Color.white,
-        .window => rl.Color.sky_blue,
-        .door => rl.Color.brown,
-        .elevator => rl.Color.gray,
+        .wall => Colors.wall_3d,
+        .bridge_wall => Colors.bridge_wall_3d,
+        .door => Colors.door_3d,
 
         // Estas celdas no deberían ser golpeadas por un rayo
         // (no son sólidas), pero se cubre el caso por seguridad.
-        .empty, .floor, .player_spawn => rl.Color.magenta,
+        .empty, .floor, .bridge_floor, .river, .player_spawn => Colors.fallback_3d,
     };
 }
 
-/// Oscurecer un color a la mitad de su brillo.
+/// Oscurecer un color según `Colors.horizontal_face_shade`.
 ///
 /// Se usa para diferenciar las caras "horizontales" de las
 /// "verticales" en la vista 3D, un truco clásico de raycasting
 /// para reforzar la sensación de profundidad sin necesitar
 /// iluminación real.
 fn darken(color: rl.Color) rl.Color {
+    const shade = Colors.horizontal_face_shade;
+
     return .{
-        .r = color.r / 2,
-        .g = color.g / 2,
-        .b = color.b / 2,
+        .r = @intFromFloat(@as(f32, @floatFromInt(color.r)) * shade),
+        .g = @intFromFloat(@as(f32, @floatFromInt(color.g)) * shade),
+        .b = @intFromFloat(@as(f32, @floatFromInt(color.b)) * shade),
         .a = color.a,
     };
 }
@@ -371,28 +375,19 @@ fn colorFromHit(cell_type: CellType, side: HitSide) rl.Color {
 ///
 /// Esta función es temporal. Su propósito es permitirnos
 /// comprobar visualmente que el mapa fue leído correctamente.
-fn colorFromStyle(style: CellStyle) ?rl.Color {
-    return switch (style) {
+fn colorFromAppearance(appearance: Appearance) ?rl.Color {
+    return switch (appearance) {
         .none => null,
 
-        // Pared principal y pared de acento
-        .wall_primary => rl.Color.white,
-        .wall_accent => rl.Color.red,
-
-        // Paredes que combinan ambos estilos
-        .wall_accent_primary => rl.Color.red,
-        .wall_primary_accent => rl.Color.red,
-
-        // Señalización
-        .wall_index_sign => rl.Color.red,
-        .wall_large_sign_left => rl.Color.red,
-        .wall_large_sign_center => rl.Color.red,
-        .wall_large_sign_right => rl.Color.red,
-
-        // Elementos arquitectónicos
-        .window => rl.Color.sky_blue,
-        .door => rl.Color.brown,
-        .elevator => rl.Color.gray,
-        .floor => rl.Color.light_gray,
+        .wall_primary => Colors.wall_primary_2d,
+        .wall_secondary => Colors.wall_secondary_2d,
+        .wall_extra_primary => Colors.wall_extra_primary_2d,
+        .wall_extra_secondary => Colors.wall_extra_secondary_2d,
+        .bridge_wall => Colors.bridge_wall_2d,
+        .bridge_floor => Colors.bridge_floor_2d,
+        .river => Colors.river_2d,
+        .door => Colors.door_2d,
+        .floor => Colors.floor_2d,
+        .sky => null,
     };
 }

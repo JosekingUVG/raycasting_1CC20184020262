@@ -12,6 +12,9 @@ const Framebuffer = framebuffer_module.Framebuffer;
 const Player = player_module.Player;
 const Config = config_module.Config;
 
+const colors_module = @import("colors.zig");
+const Colors = colors_module.Colors;
+
 /// Indica si un rayo golpeó una cara "vertical" (los lados
 /// izquierdo/derecho de una celda) u "horizontal" (los lados
 /// arriba/abajo). Sirve para oscurecer una de las dos caras y
@@ -77,7 +80,7 @@ pub const Raycaster = struct {
             .tile_size = tile_size,
             .max_distance = Config.ray_max_distance_tiles * tile,
             .minimap_ray_count = Config.minimap_ray_count,
-            .ray_color = rl.Color.yellow,
+            .ray_color = Colors.ray_2d,
         };
     }
 

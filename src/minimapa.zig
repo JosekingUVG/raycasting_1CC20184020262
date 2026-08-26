@@ -27,7 +27,7 @@ pub fn run(init: std.process.Init) !void {
     const content = try bufferReader(
         io,
         allocator,
-        "assets/levelstxt/L3_map.txt",
+        "assets/arenas/frozen/level/level.txt",
     );
     defer allocator.free(content);
 

@@ -4,34 +4,31 @@ pub const CellType = enum {
     empty,
     floor,
     wall,
-    window,
+    bridge_wall,
+    bridge_floor,
+    river,
     door,
-    elevator,
     player_spawn,
 };
 
-pub const CellStyle = enum {
+pub const Appearance = enum {
     none,
 
     wall_primary,
-    wall_accent,
-    wall_accent_primary,
-    wall_primary_accent,
-
-    wall_index_sign,
-    wall_large_sign_left,
-    wall_large_sign_center,
-    wall_large_sign_right,
-
-    window,
+    wall_secondary,
+    wall_extra_primary,
+    wall_extra_secondary,
+    bridge_wall,
+    bridge_floor,
+    river,
     door,
-    elevator,
     floor,
+    sky,
 };
 
 pub const Cell = struct {
     cell_type: CellType,
-    style: CellStyle,
+    appearance: Appearance,
 };
 
 pub const Map = struct {
@@ -42,8 +39,7 @@ pub const Map = struct {
     /// Coordenadas de celda (columna, fila) donde el jugador
     /// debe aparecer al iniciar el nivel.
     ///
-    /// Si el mapa no contiene ningún carácter 'P', se usa (0, 0)
-    /// como valor por defecto.
+    /// El mapa debe contener exactamente un carácter 'P'.
     spawn_x: usize,
     spawn_y: usize,
 
@@ -53,9 +49,15 @@ pub const Map = struct {
     ) !Map {
         // Elimina espacios de línea sobrantes al final del archivo,
         // pero conserva los espacios que forman parte del mapa.
-        const clean_content = std.mem.trimEnd(
+        const content_without_bom = if (std.mem.startsWith(
             u8,
             content,
+            "\xEF\xBB\xBF",
+        )) content[3..] else content;
+
+        const clean_content = std.mem.trimEnd(
+            u8,
+            content_without_bom,
             "\r\n",
         );
 
@@ -117,6 +119,7 @@ pub const Map = struct {
 
         var spawn_x: usize = 0;
         var spawn_y: usize = 0;
+        var spawn_count: usize = 0;
 
         while (lines.next()) |raw_line| {
             const line = std.mem.trimEnd(
@@ -130,6 +133,10 @@ pub const Map = struct {
                 cells[cell_index] = cell;
 
                 if (cell.cell_type == .player_spawn) {
+                    spawn_count += 1;
+                    if (spawn_count > 1) {
+                        return error.MultiplePlayerSpawns;
+                    }
                     spawn_x = column;
                     spawn_y = row;
                 }
@@ -138,6 +145,10 @@ pub const Map = struct {
             }
 
             row += 1;
+        }
+
+        if (spawn_count == 0) {
+            return error.MissingPlayerSpawn;
         }
 
         return .{
@@ -191,8 +202,23 @@ pub const Map = struct {
         const cell = self.getCell(x, y) orelse return true;
 
         return switch (cell.cell_type) {
-            .wall, .window => true,
-            .empty, .floor, .door, .elevator, .player_spawn => false,
+            .wall, .bridge_wall, .river, .door => true,
+            .empty, .floor, .bridge_floor, .player_spawn => false,
+        };
+    }
+
+    /// Indica si una celda bloquea la visión de los rayos.
+    /// El río bloquea el movimiento, pero permanece visualmente abierto.
+    pub fn blocksRay(
+        self: *const Map,
+        x: i32,
+        y: i32,
+    ) bool {
+        const cell = self.getCell(x, y) orelse return true;
+
+        return switch (cell.cell_type) {
+            .wall, .bridge_wall, .door => true,
+            .empty, .floor, .bridge_floor, .river, .player_spawn => false,
         };
     }
 
@@ -213,59 +239,52 @@ fn cellFromChar(character: u8) !Cell {
     return switch (character) {
         '#' => .{
             .cell_type = .wall,
-            .style = .wall_primary,
+            .appearance = .wall_primary,
         },
         'R' => .{
             .cell_type = .wall,
-            .style = .wall_accent,
+            .appearance = .wall_secondary,
         },
         'A' => .{
             .cell_type = .wall,
-            .style = .wall_accent_primary,
+            .appearance = .wall_extra_primary,
         },
         'V' => .{
             .cell_type = .wall,
-            .style = .wall_primary_accent,
-        },
-        'I' => .{
-            .cell_type = .wall,
-            .style = .wall_index_sign,
+            .appearance = .wall_extra_secondary,
         },
         'B' => .{
-            .cell_type = .wall,
-            .style = .wall_large_sign_left,
+            .cell_type = .bridge_wall,
+            .appearance = .bridge_wall,
         },
-        'L' => .{
-            .cell_type = .wall,
-            .style = .wall_large_sign_center,
+        '=' => .{
+            .cell_type = .bridge_floor,
+            .appearance = .bridge_floor,
         },
-        'C' => .{
-            .cell_type = .wall,
-            .style = .wall_large_sign_right,
-        },
-        'G' => .{
-            .cell_type = .window,
-            .style = .window,
+        '~' => .{
+            .cell_type = .river,
+            .appearance = .river,
         },
         'D' => .{
             .cell_type = .door,
-            .style = .door,
-        },
-        'E' => .{
-            .cell_type = .elevator,
-            .style = .elevator,
+            .appearance = .door,
         },
         '.' => .{
             .cell_type = .floor,
-            .style = .floor,
+            .appearance = .floor,
         },
         'P' => .{
             .cell_type = .player_spawn,
-            .style = .none,
+            .appearance = .none,
         },
         ' ' => .{
             .cell_type = .empty,
-            .style = .none,
+            .appearance = .none,
+        },
+        // Objetos sin renderer propio: ocupan visualmente el piso por ahora.
+        '1', '2', '3', '4', 'M', 'X' => .{
+            .cell_type = .floor,
+            .appearance = .floor,
         },
         else => error.InvalidMapCharacter,
     };
