@@ -35,6 +35,14 @@ pub const Textures = struct {
     wall_secondary: rl.Image,
     bridge_wall: rl.Image,
 
+    /// Textura del techo (cielo) de la vista 3D. Se usa con
+    /// "floor casting" en `Render.zig`, igual que `river` pero
+    /// por encima del horizonte.
+    sky: rl.Image,
+
+    /// Textura del suelo (río) de la vista 3D.
+    river: rl.Image,
+
     /// Cargar todas las texturas de pared de la arena actual.
     pub fn init() !Textures {
         return .{
@@ -47,6 +55,12 @@ pub const Textures = struct {
             .bridge_wall = try rl.loadImage(
                 arena_path ++ "muro_puente.png",
             ),
+            .sky = try rl.loadImage(
+                arena_path ++ "sky.png",
+            ),
+            .river = try rl.loadImage(
+                arena_path ++ "river.png",
+            ),
         };
     }
 
@@ -55,6 +69,8 @@ pub const Textures = struct {
         rl.unloadImage(self.wall_primary);
         rl.unloadImage(self.wall_secondary);
         rl.unloadImage(self.bridge_wall);
+        rl.unloadImage(self.sky);
+        rl.unloadImage(self.river);
     }
 
     /// Elegir qué imagen le corresponde a una apariencia de celda.
@@ -79,9 +95,12 @@ pub const Textures = struct {
             .wall_extra_primary => self.wall_primary,
             .wall_extra_secondary => self.wall_secondary,
 
+            .sky => self.sky,
+            .river => self.river,
+
             // Sin arte propio todavía: quien llame debe usar su
             // color de respaldo (ver Colors en colors.zig).
-            .door, .river, .bridge_floor, .floor, .sky, .none => null,
+            .door, .bridge_floor, .floor, .none => null,
         };
     }
 };

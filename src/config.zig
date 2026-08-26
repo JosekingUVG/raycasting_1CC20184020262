@@ -17,7 +17,7 @@ pub const Config = struct {
     /// el mapa dibujado, el jugador, su radio de colisión, y su
     /// velocidad de movimiento (porque esta última está expresada
     /// en celdas por segundo, no en píxeles por segundo).
-    pub const tile_size: i32 = 8;
+    pub const tile_size: i32 = 12;
 
     // -----------------------------------------------------------
     // Ventana / FPS
@@ -29,7 +29,7 @@ pub const Config = struct {
     /// se sigue sintiendo igual de rápido: como el movimiento se
     /// multiplica por delta_time, la velocidad real (celdas por
     /// segundo) no cambia con el FPS, solo la suavidad visual.
-    pub const target_fps: i32 = 30;
+    pub const target_fps: i32 = 60;
 
     /// Cuántas veces más grande es la ventana en modo 3D respecto
     /// a la ventana del minimapa 2D. 2 = el doble de ancho y alto.
@@ -44,7 +44,7 @@ pub const Config = struct {
     /// Un valor más chico angosta el "cono" de visión, tanto en
     /// el abanico de rayos del minimapa como en cuánto se alcanza
     /// a ver a los costados en la vista 3D.
-    pub const fov_degrees: f32 = 50.0;
+    pub const fov_degrees: f32 = 90.0;
 
     /// Distancia máxima que puede recorrer un rayo, en celdas del
     /// mapa (no en píxeles, para que no dependa de `tile_size`).
@@ -52,7 +52,7 @@ pub const Config = struct {
     /// Bajar este valor reduce cuánto "ve" el jugador: los rayos
     /// se rinden antes y las paredes lejanas dejan de dibujarse,
     /// como una niebla que corta la visión.
-    pub const ray_max_distance_tiles: f32 = 3.0;
+    pub const ray_max_distance_tiles: f32 = 10.0;
 
     /// Cantidad de rayos dibujados sobre el minimapa 2D.
     ///
@@ -84,7 +84,7 @@ pub const Config = struct {
     ///
     /// 0.8 = como mucho 80% pared, dejando siempre al menos un
     /// 20% repartido entre techo y suelo (10% arriba, 10% abajo).
-    pub const max_wall_height_ratio: f32 = 1.0;
+    pub const max_wall_height_ratio: f32 = 0.8;
 
     // -----------------------------------------------------------
     // Helpers
