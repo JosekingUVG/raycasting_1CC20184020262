@@ -17,18 +17,21 @@ pub const RayHit = @import("core/raycast/ray_hit.zig").RayHit;
 pub const HitSide = @import("core/raycast/hit_side.zig").HitSide;
 pub const Raycaster = @import("core/raycast/raycaster.zig").Raycaster;
 
-pub const SpriteFacing = @import("core/sprite/sprite_facing.zig").SpriteFacing;
-pub const SpriteAnchor = @import("core/sprite/sprite_anchor.zig").SpriteAnchor;
-pub const SpriteDefinition = @import("core/sprite/sprite_definition.zig").SpriteDefinition;
-pub const SpriteInstance = @import("core/sprite/sprite_instance.zig").SpriteInstance;
-pub const AnimationAction = @import("core/sprite/animation_action.zig").AnimationAction;
-pub const AnimationClip = @import("core/sprite/animation_clip.zig").AnimationClip;
-pub const AnimationState = @import("core/sprite/animation_state.zig").AnimationState;
-pub const DirectionalAnimation = @import("core/sprite/directional_animation.zig").DirectionalAnimation;
-pub const AnimationSystem = @import("core/sprite/animation_system.zig");
+pub const SpriteFacing = @import("sprite/sprite_facing.zig").SpriteFacing;
+pub const SpriteAnchor = @import("sprite/sprite_anchor.zig").SpriteAnchor;
+pub const SpriteDefinition = @import("sprite/sprite_definition.zig").SpriteDefinition;
+pub const SpriteInstance = @import("sprite/sprite_instance.zig").SpriteInstance;
+pub const AnimationAction = @import("sprite/animation_action.zig").AnimationAction;
+pub const AnimationClip = @import("sprite/animation_clip.zig").AnimationClip;
+pub const AnimationState = @import("sprite/animation_state.zig").AnimationState;
+pub const DirectionalAnimation = @import("sprite/directional_animation.zig").DirectionalAnimation;
+pub const AnimationSystem = @import("sprite/animation_system.zig");
+pub const StaticSpriteDefinition = @import("sprite/static_sprite_definition.zig").StaticSpriteDefinition;
+pub const SpritePosition = @import("sprite/sprite_position.zig").SpritePosition;
+pub const SpritePlacement = @import("sprite/sprite_placement.zig").SpritePlacement;
 
 test {
     _ = @import("resources/level_parser.zig");
-    _ = @import("core/sprite/sprite_facing.zig");
-    _ = @import("core/sprite/animation_system.zig");
+    _ = @import("sprite/sprite_facing.zig");
+    _ = @import("sprite/animation_system.zig");
 }

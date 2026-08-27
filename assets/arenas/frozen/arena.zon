@@ -11,12 +11,9 @@
         .sky = "assets/arenas/frozen/walls/sky.png",
     },
 
-    // Estas referencias se activarán cuando existan sus manifiestos.
-    // El catálogo local describirá decoraciones propias de Frozen.
-    // Los catálogos compartidos describirán enemigos reutilizables.
     .sprites = .{
-        .objects = null,
-        .arena_catalog = null,
+        .objects = "assets/arenas/frozen/level/objects.zon",
+        .arena_catalog = "assets/arenas/frozen/sprites_no_animated/sprites.zon",
         .shared_catalogs = .{},
     },
 }

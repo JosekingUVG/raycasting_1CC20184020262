@@ -1,6 +1,6 @@
 const std = @import("std");
 const Map = @import("../world/map.zig").Map;
-const SpriteInstance = @import("../sprite/sprite_instance.zig").SpriteInstance;
+const SpriteInstance = @import("../../sprite/sprite_instance.zig").SpriteInstance;
 
 pub const Player = struct {
     x: f32,

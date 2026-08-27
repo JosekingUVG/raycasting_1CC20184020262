@@ -1,0 +1,26 @@
+.{
+    // Las coordenadas están expresadas en celdas del mapa.
+    // El centro de la celda (1, 1), por ejemplo, es (1.5, 1.5).
+    .objects = .{
+        .{ .id = "tree_northwest_01", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 1.5 } },
+        .{ .id = "tree_northwest_02", .sprite = "snow_tree", .position = .{ .x = 2.5, .y = 1.5 } },
+        .{ .id = "tree_northeast_01", .sprite = "snow_tree", .position = .{ .x = 22.5, .y = 1.5 } },
+        .{ .id = "tree_northeast_02", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 1.5 } },
+        .{ .id = "tree_northwest_03", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 2.5 } },
+        .{ .id = "tree_northeast_03", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 2.5 } },
+        .{ .id = "tree_northwest_04", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 3.5 } },
+        .{ .id = "tree_northeast_04", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 3.5 } },
+
+        .{ .id = "crystal_northwest", .sprite = "blue_crystal", .position = .{ .x = 5.5, .y = 3.5 } },
+        .{ .id = "crystal_northeast", .sprite = "blue_crystal_alt", .position = .{ .x = 19.5, .y = 3.5 } },
+        .{ .id = "crystal_southwest", .sprite = "blue_crystal_alt", .position = .{ .x = 5.5, .y = 14.5 } },
+        .{ .id = "crystal_southeast", .sprite = "blue_crystal", .position = .{ .x = 19.5, .y = 14.5 } },
+
+        .{ .id = "tree_southwest_01", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 15.5 } },
+        .{ .id = "tree_southeast_01", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 15.5 } },
+        .{ .id = "tree_southwest_02", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 16.5 } },
+        .{ .id = "tree_southwest_03", .sprite = "snow_tree", .position = .{ .x = 2.5, .y = 16.5 } },
+        .{ .id = "tree_southeast_02", .sprite = "snow_tree", .position = .{ .x = 22.5, .y = 16.5 } },
+        .{ .id = "tree_southeast_03", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 16.5 } },
+    },
+}

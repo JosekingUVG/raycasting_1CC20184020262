@@ -13,6 +13,7 @@ const FirstPersonRenderer = @import("../render/first_person_renderer.zig").First
 const MinimapRenderer = @import("../render/minimap_renderer.zig").MinimapRenderer;
 const Input = @import("../platform/raylib/input_adapter.zig");
 const TextureStore = @import("../platform/raylib/texture_store.zig").TextureStore;
+const SpriteSystem = @import("../sprite/sprite_system.zig").SpriteSystem;
 const GameState = @import("game_state.zig").GameState;
 
 pub const Game = struct {
@@ -24,6 +25,7 @@ pub const Game = struct {
     framebuffer_2d: Framebuffer,
     framebuffer_3d: Framebuffer,
     textures: TextureStore,
+    sprites: SpriteSystem,
     minimap_width: i32,
     minimap_height: i32,
     view3d_width: i32,
@@ -61,8 +63,15 @@ pub const Game = struct {
             allocator,
             arena_manifest.textures,
         );
-
         errdefer textures.deinit();
+
+        var sprites = try SpriteSystem.init(
+            process_init.io,
+            allocator,
+            arena_manifest.sprites,
+            view3d_width,
+        );
+        errdefer sprites.deinit();
 
         const player = Player.init(
             &map,
@@ -82,6 +91,7 @@ pub const Game = struct {
             .framebuffer_2d = Framebuffer.init(minimap_width, minimap_height),
             .framebuffer_3d = Framebuffer.init(view3d_width, view3d_height),
             .textures = textures,
+            .sprites = sprites,
             .minimap_width = minimap_width,
             .minimap_height = minimap_height,
             .view3d_width = view3d_width,
@@ -90,6 +100,7 @@ pub const Game = struct {
     }
 
     pub fn deinit(self: *Game) void {
+        self.sprites.deinit();
         self.textures.deinit();
         self.framebuffer_3d.deinit();
         self.framebuffer_2d.deinit();
@@ -142,6 +153,7 @@ pub const Game = struct {
                     &self.state.player,
                     &self.raycaster,
                     &self.textures,
+                    &self.sprites,
                 );
             },
         }

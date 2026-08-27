@@ -8,6 +8,7 @@ const RayHit = @import("../core/raycast/ray_hit.zig").RayHit;
 const Framebuffer = @import("framebuffer.zig").Framebuffer;
 const Palette = @import("palette.zig").Palette;
 const TextureStore = @import("../platform/raylib/texture_store.zig").TextureStore;
+const SpriteSystem = @import("../sprite/sprite_system.zig").SpriteSystem;
 
 pub const FirstPersonRenderer = struct {
     pub fn render(
@@ -16,6 +17,7 @@ pub const FirstPersonRenderer = struct {
         player: *const Player,
         raycaster: *const Raycaster,
         textures: *const TextureStore,
+        sprites: *SpriteSystem,
     ) void {
         const width = framebuffer.width;
         const height = framebuffer.height;
@@ -25,6 +27,7 @@ pub const FirstPersonRenderer = struct {
         const tile: f32 = @floatFromInt(raycaster.tile_size);
 
         renderFloorAndCeiling(framebuffer, map, player, textures, raycaster.tile_size, horizon, projection);
+        sprites.beginFrame();
 
         var screen_x: i32 = 0;
         while (screen_x < width) : (screen_x += 1) {
@@ -41,6 +44,7 @@ pub const FirstPersonRenderer = struct {
             const wall_height_i32: i32 = @intFromFloat(wall_height);
             const wall_top = horizon - @divTrunc(wall_height_i32, 2);
             const wall_bottom = horizon + @divTrunc(wall_height_i32, 2);
+            sprites.recordWallColumn(screen_x, corrected_distance, wall_top, wall_bottom);
             const appearance = if (map.getCell(hit.map_x, hit.map_y)) |cell|
                 cell.appearance
             else
@@ -63,6 +67,8 @@ pub const FirstPersonRenderer = struct {
                 }
             }
         }
+
+        sprites.render(framebuffer, player, projection, horizon, raycaster.tile_size);
     }
 };
 
