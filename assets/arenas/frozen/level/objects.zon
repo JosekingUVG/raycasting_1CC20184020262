@@ -16,6 +16,11 @@
         .{ .id = "crystal_southwest", .sprite = "blue_crystal_alt", .position = .{ .x = 5.5, .y = 14.5 } },
         .{ .id = "crystal_southeast", .sprite = "blue_crystal", .position = .{ .x = 19.5, .y = 14.5 } },
 
+        // Enemigos animados. Por ahora son visuales: no se mueven ni colisionan.
+        .{ .id = "mini_pekka_01", .kind = .enemy, .sprite = "mini_pekka", .position = .{ .x = 11.5, .y = 14.5 } },
+        .{ .id = "royal_giant_01", .kind = .enemy, .sprite = "royal_giant", .position = .{ .x = 13.5, .y = 14.5 } },
+        .{ .id = "mega_minion_01", .kind = .enemy, .sprite = "mega_minion", .position = .{ .x = 12.5, .y = 12.5, .z = 0.8 } },
+
         .{ .id = "tree_southwest_01", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 15.5 } },
         .{ .id = "tree_southeast_01", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 15.5 } },
         .{ .id = "tree_southwest_02", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 16.5 } },

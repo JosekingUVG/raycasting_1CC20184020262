@@ -14,6 +14,8 @@
     .sprites = .{
         .objects = "assets/arenas/frozen/level/objects.zon",
         .arena_catalog = "assets/arenas/frozen/sprites_no_animated/sprites.zon",
-        .shared_catalogs = .{},
+        .shared_catalogs = .{
+            "assets/enemies_sprites_animated/enemies.zon",
+        },
     },
 }

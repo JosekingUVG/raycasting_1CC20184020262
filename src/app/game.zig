@@ -132,6 +132,7 @@ pub const Game = struct {
             Input.readPlayerCommand(),
             delta_time,
         );
+        self.sprites.update(delta_time);
     }
 
     fn render(self: *Game) void {

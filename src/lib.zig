@@ -26,7 +26,7 @@ pub const AnimationClip = @import("sprite/animation_clip.zig").AnimationClip;
 pub const AnimationState = @import("sprite/animation_state.zig").AnimationState;
 pub const DirectionalAnimation = @import("sprite/directional_animation.zig").DirectionalAnimation;
 pub const AnimationSystem = @import("sprite/animation_system.zig");
-pub const StaticSpriteDefinition = @import("sprite/static_sprite_definition.zig").StaticSpriteDefinition;
+pub const SpriteAssetDefinition = @import("sprite/sprite_asset_definition.zig").SpriteAssetDefinition;
 pub const SpritePosition = @import("sprite/sprite_position.zig").SpritePosition;
 pub const SpritePlacement = @import("sprite/sprite_placement.zig").SpritePlacement;
 
