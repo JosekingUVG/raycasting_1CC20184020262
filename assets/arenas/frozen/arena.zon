@@ -1,0 +1,22 @@
+.{
+    .id = "frozen",
+    .level = "assets/arenas/frozen/level/level.txt",
+
+    .textures = .{
+        .wall_primary = "assets/arenas/frozen/walls/wall_primary.png",
+        .wall_secondary = "assets/arenas/frozen/walls/wall_secondary.png",
+        .bridge_wall = "assets/arenas/frozen/walls/muro_puente.png",
+        .bridge_floor = "assets/arenas/frozen/walls/puente_suelo.png",
+        .river = "assets/arenas/frozen/walls/river.png",
+        .sky = "assets/arenas/frozen/walls/sky.png",
+    },
+
+    // Estas referencias se activarán cuando existan sus manifiestos.
+    // El catálogo local describirá decoraciones propias de Frozen.
+    // Los catálogos compartidos describirán enemigos reutilizables.
+    .sprites = .{
+        .objects = null,
+        .arena_catalog = null,
+        .shared_catalogs = .{},
+    },
+}

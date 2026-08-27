@@ -1,7 +1,8 @@
 const std = @import("std");
-
-const minimapa = @import("minimapa.zig");
+const Game = @import("app/game.zig").Game;
 
 pub fn main(init: std.process.Init) !void {
-    try minimapa.run(init);
+    var game = try Game.init(init);
+    defer game.deinit();
+    game.run();
 }
