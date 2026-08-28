@@ -9,13 +9,9 @@
         .{ .id = "princess_tower_right_south", .sprite = "princess_tower", .position = .{ .x = 17.5, .y = 11.5 } },
 
         // King Towers / Tower Skin.
+        .{ .id = "king_tower_left_north", .sprite = "tower_skin", .position = .{ .x = 3.5, .y = 7.5 } },
 
-        .{ .id = "king_tower_left_south", .sprite = "tower_skin", .position = .{ .x = 3.5, .y = 7.5 } },
         .{ .id = "king_tower_right_north", .sprite = "tower_skin", .position = .{ .x = 21.5, .y = 7.5 } },
-
-        // Elementos del entorno.
-        .{ .id = "objective_torch", .sprite = "antorcha", .position = .{ .x = 23.5, .y = 6.5 } },
-        .{ .id = "north_waterfall", .sprite = "cascada", .position = .{ .x = 12.5, .y = 1.5 } },
 
         // Los árboles nacen sobre el muro perimetral para que su tronco no sea
         // ocultado por la pared y la copa sobresalga hacia el cielo.
@@ -31,8 +27,8 @@
 
         // Enemigos animados cerca del spawn P=(12,17). Continúan siendo
         // visuales: todavía no se mueven ni participan en colisiones.
-        .{ .id = "mini_pekka_01", .kind = .enemy, .sprite = "mini_pekka", .position = .{ .x = 5.5, .y = 10.0 } },
-        .{ .id = "royal_giant_01", .kind = .enemy, .sprite = "royal_giant", .position = .{ .x = 9.5, .y = 10.0 } },
-        .{ .id = "mega_minion_01", .kind = .enemy, .sprite = "mega_minion", .position = .{ .x = 8.5, .y = 10.5, .z = 0.8 } },
+        .{ .id = "mini_pekka_01", .kind = .enemy, .sprite = "mini_pekka", .position = .{ .x = 11.5, .y = 9.0 } },
+        .{ .id = "royal_giant_01", .kind = .enemy, .sprite = "royal_giant", .position = .{ .x = 13.5, .y = 9.0 } },
+        .{ .id = "mega_minion_01", .kind = .enemy, .sprite = "mega_minion", .position = .{ .x = 12.5, .y = 9.5, .z = 0.8 } },
     },
 }

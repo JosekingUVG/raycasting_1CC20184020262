@@ -26,6 +26,8 @@ El parser y el mapa no necesitan cambiar al cambiar de arena.
 | `B` | `bridge_wall` | `bridge_wall` | No | Sí | Baranda, borde o pared lateral del puente. |
 | `=` | `bridge_floor` | `bridge_floor` | Sí | No | Superficie transitable del puente. |
 | `~` | `river` | `river` | No | No | Agua, hielo quebrado, lava u otro cauce no transitable. |
+| `T` | `wall` | `torch` | No | Sí | Antorcha integrada en una celda sólida de pared. |
+| `C` | `wall` | `waterfall` | No | Sí | Cascada integrada en una celda sólida de pared. |
 | `D` | `door` | `door` | Depende del estado | Sí cuando está cerrada | Puerta o portón interactivo. |
 | `.` | `floor` | `floor` | Sí | No | Piso normal de la arena. |
 | `P` | `player_spawn` | `none` | Sí | No | Posición inicial del jugador; debajo se considera piso. |
@@ -115,6 +117,8 @@ pub const Appearance = enum {
     bridge_wall,
     bridge_floor,
     river,
+    torch,
+    waterfall,
     door,
     floor,
     sky,
@@ -136,6 +140,8 @@ pub fn cellFromChar(char: u8) !Cell {
         'B' => .{ .cell_type = .bridge_wall, .appearance = .bridge_wall },
         '=' => .{ .cell_type = .bridge_floor, .appearance = .bridge_floor },
         '~' => .{ .cell_type = .river, .appearance = .river },
+        'T' => .{ .cell_type = .wall, .appearance = .torch },
+        'C' => .{ .cell_type = .wall, .appearance = .waterfall },
         'D' => .{ .cell_type = .door, .appearance = .door },
         '.' => .{ .cell_type = .floor, .appearance = .floor },
         'P' => .{ .cell_type = .player_spawn, .appearance = .none },

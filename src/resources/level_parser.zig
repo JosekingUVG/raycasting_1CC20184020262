@@ -61,6 +61,8 @@ fn cellFromChar(character: u8) !Cell {
         'B' => cell(.bridge_wall, .bridge_wall),
         '=' => cell(.bridge_floor, .bridge_floor),
         '~' => cell(.river, .river),
+        'T' => cell(.wall, .torch),
+        'C' => cell(.wall, .waterfall),
         'D' => cell(.door, .door),
         '.' => cell(.floor, .floor),
         'P' => cell(.player_spawn, .none),
@@ -85,4 +87,21 @@ test "parse validates geometry and spawn" {
 
 test "parse rejects missing spawn" {
     try std.testing.expectError(error.MissingPlayerSpawn, parse(std.testing.allocator, "###\n#.#\n###"));
+}
+
+test "torch and waterfall are textured solid cells" {
+    var map = try parse(std.testing.allocator, "#####\n#TCP#\n#####");
+    defer map.deinit(std.testing.allocator);
+
+    const torch = map.getCell(1, 1).?;
+    try std.testing.expectEqual(CellKind.wall, torch.kind);
+    try std.testing.expectEqual(AppearanceId.torch, torch.appearance);
+    try std.testing.expect(map.isSolid(1, 1));
+    try std.testing.expect(map.blocksRay(1, 1));
+
+    const waterfall = map.getCell(2, 1).?;
+    try std.testing.expectEqual(CellKind.wall, waterfall.kind);
+    try std.testing.expectEqual(AppearanceId.waterfall, waterfall.appearance);
+    try std.testing.expect(map.isSolid(2, 1));
+    try std.testing.expect(map.blocksRay(2, 1));
 }

@@ -10,6 +10,8 @@ pub const Palette = struct {
     pub const bridge_wall_2d = rl.Color.gray;
     pub const bridge_floor_2d = rl.Color.sky_blue;
     pub const river_2d = rl.Color.blue;
+    pub const torch_2d = rl.Color.orange;
+    pub const waterfall_2d = rl.Color.sky_blue;
     pub const door_2d = rl.Color.brown;
     pub const floor_2d = rl.Color.light_gray;
     pub const player_spawn_2d = rl.Color.green;
@@ -30,6 +32,8 @@ pub const Palette = struct {
             .bridge_wall => bridge_wall_2d,
             .bridge_floor => bridge_floor_2d,
             .river => river_2d,
+            .torch => torch_2d,
+            .waterfall => waterfall_2d,
             .door => door_2d,
             .floor => floor_2d,
         };

@@ -7,6 +7,8 @@ pub const AppearanceId = enum {
     bridge_wall,
     bridge_floor,
     river,
+    torch,
+    waterfall,
     door,
     floor,
     sky,

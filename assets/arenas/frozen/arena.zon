@@ -8,6 +8,8 @@
         .bridge_wall = "assets/arenas/frozen/walls/muro_puente.png",
         .bridge_floor = "assets/arenas/frozen/walls/puente_suelo.png",
         .river = "assets/arenas/frozen/walls/river.png",
+        .torch = "assets/arenas/frozen/sprites_no_animated/antorcha.png",
+        .waterfall = "assets/arenas/frozen/sprites_no_animated/cascada.png",
         .sky = "assets/arenas/frozen/walls/sky.png",
     },
 

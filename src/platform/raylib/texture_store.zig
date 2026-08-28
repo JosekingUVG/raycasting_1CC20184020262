@@ -9,6 +9,8 @@ pub const TextureStore = struct {
     bridge_wall: rl.Image,
     sky: rl.Image,
     river: rl.Image,
+    torch: rl.Image,
+    waterfall: rl.Image,
 
     pub fn init(
         allocator: std.mem.Allocator,
@@ -27,6 +29,12 @@ pub const TextureStore = struct {
         errdefer rl.unloadImage(sky);
 
         const river = try loadImage(allocator, paths.river);
+        errdefer rl.unloadImage(river);
+
+        const torch = try loadImage(allocator, paths.torch);
+        errdefer rl.unloadImage(torch);
+
+        const waterfall = try loadImage(allocator, paths.waterfall);
 
         return .{
             .wall_primary = wall_primary,
@@ -34,6 +42,8 @@ pub const TextureStore = struct {
             .bridge_wall = bridge_wall,
             .sky = sky,
             .river = river,
+            .torch = torch,
+            .waterfall = waterfall,
         };
     }
 
@@ -43,6 +53,8 @@ pub const TextureStore = struct {
         rl.unloadImage(self.bridge_wall);
         rl.unloadImage(self.sky);
         rl.unloadImage(self.river);
+        rl.unloadImage(self.torch);
+        rl.unloadImage(self.waterfall);
         self.* = undefined;
     }
 
@@ -53,6 +65,8 @@ pub const TextureStore = struct {
             .bridge_wall => self.bridge_wall,
             .sky => self.sky,
             .river => self.river,
+            .torch => self.torch,
+            .waterfall => self.waterfall,
             .door, .bridge_floor, .floor, .none => null,
         };
     }
