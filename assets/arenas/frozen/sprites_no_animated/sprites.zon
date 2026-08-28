@@ -1,7 +1,39 @@
 .{
     .sprites = .{
         .{
-            .id = "snow_tree",
+            .id = "princess_tower",
+            .image = "assets/arenas/frozen/sprites_no_animated/Princess_Evo_Elixir_Princess_Marketing.png",
+            .frames = .{},
+            .frames_per_second = 0.0,
+            .world_width = 1.4,
+            .world_height = 1.8,
+        },
+        .{
+            .id = "tower_skin",
+            .image = "assets/arenas/frozen/sprites_no_animated/Tower_Skin_Nice_Win.png",
+            .frames = .{},
+            .frames_per_second = 0.0,
+            .world_width = 1.5,
+            .world_height = 1.7,
+        },
+        .{
+            .id = "antorcha",
+            .image = "assets/arenas/frozen/sprites_no_animated/antorcha.png",
+            .frames = .{},
+            .frames_per_second = 0.0,
+            .world_width = 1.0,
+            .world_height = 1.6,
+        },
+        .{
+            .id = "cascada",
+            .image = "assets/arenas/frozen/sprites_no_animated/cascada.png",
+            .frames = .{},
+            .frames_per_second = 0.0,
+            .world_width = 1.8,
+            .world_height = 2.5,
+        },
+        .{
+            .id = "arbol_nevado",
             .image = "assets/arenas/frozen/sprites_no_animated/arbol_nevado.png",
             .frames = .{},
             .frames_per_second = 0.0,
@@ -9,7 +41,7 @@
             .world_height = 2.6,
         },
         .{
-            .id = "blue_crystal",
+            .id = "cristal",
             .image = "assets/arenas/frozen/sprites_no_animated/cristal.png",
             .frames = .{},
             .frames_per_second = 0.0,
@@ -17,7 +49,7 @@
             .world_height = 0.9,
         },
         .{
-            .id = "blue_crystal_alt",
+            .id = "cristal2",
             .image = "assets/arenas/frozen/sprites_no_animated/cristal_2.png",
             .frames = .{},
             .frames_per_second = 0.0,

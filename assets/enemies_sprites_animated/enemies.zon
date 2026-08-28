@@ -52,8 +52,8 @@
                 "assets/enemies_sprites_animated/royal_giant/chr_royal_giant_sprite_015.png",
             },
             .frames_per_second = 10.0,
-            .world_width = 1.2,
-            .world_height = 1.7,
+            .world_width = 3.0,
+            .world_height = 3.3,
         },
     },
 }

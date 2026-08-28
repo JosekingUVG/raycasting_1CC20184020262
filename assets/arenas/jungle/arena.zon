@@ -1,0 +1,21 @@
+.{
+    .id = "frozen",
+    .level = "assets/arenas/frozen/level/level.txt",
+
+    .textures = .{
+        .wall_primary = "assets/arenas/frozen/walls/wall_primary.png",
+        .wall_secondary = "assets/arenas/frozen/walls/wall_secondary.png",
+        .bridge_wall = "assets/arenas/frozen/walls/muro_puente.png",
+        .bridge_floor = "assets/arenas/frozen/walls/puente_suelo.png",
+        .river = "assets/arenas/frozen/walls/river.png",
+        .sky = "assets/arenas/frozen/walls/sky.png",
+    },
+
+    .sprites = .{
+        .objects = "assets/arenas/frozen/level/objects.zon",
+        .arena_catalog = "assets/arenas/frozen/sprites_no_animated/sprites.zon",
+        .shared_catalogs = .{
+            "assets/enemies_sprites_animated/enemies.zon",
+        },
+    },
+}

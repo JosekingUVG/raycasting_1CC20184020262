@@ -8,7 +8,7 @@ pub const Palette = struct {
     pub const wall_extra_primary_2d = rl.Color.maroon;
     pub const wall_extra_secondary_2d = rl.Color.sky_blue;
     pub const bridge_wall_2d = rl.Color.gray;
-    pub const bridge_floor_2d = rl.Color.light_gray;
+    pub const bridge_floor_2d = rl.Color.sky_blue;
     pub const river_2d = rl.Color.blue;
     pub const door_2d = rl.Color.brown;
     pub const floor_2d = rl.Color.light_gray;
@@ -17,6 +17,7 @@ pub const Palette = struct {
     pub const player_direction_2d = rl.Color.red;
     pub const ray_2d = rl.Color.yellow;
     pub const floor_3d = rl.Color.dark_brown;
+    pub const bridge_floor_3d = rl.Color{ .r = 105, .g = 190, .b = 220, .a = 255 };
     pub const horizontal_face_shade: f32 = 0.5;
 
     pub fn colorForAppearance(appearance: AppearanceId) ?rl.Color {

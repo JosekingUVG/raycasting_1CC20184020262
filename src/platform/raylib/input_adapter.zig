@@ -15,3 +15,15 @@ pub fn readPlayerCommand() PlayerCommand {
 pub fn viewModePressed() bool {
     return rl.isKeyPressed(.m);
 }
+
+pub fn arenaMenuPressed() bool {
+    return rl.isKeyPressed(.enter);
+}
+
+pub fn menuPreviousPressed() bool {
+    return rl.isKeyPressed(.up);
+}
+
+pub fn menuNextPressed() bool {
+    return rl.isKeyPressed(.down);
+}

@@ -8,6 +8,7 @@ pub const WorldObject = @import("core/world/world_object.zig").WorldObject;
 pub const WorldObjectKind = @import("core/world/world_object_kind.zig").WorldObjectKind;
 pub const LevelParser = @import("resources/level_parser.zig");
 pub const ArenaLoader = @import("resources/arena_loader.zig");
+pub const ArenaCatalog = @import("resources/arena_catalog.zig").ArenaCatalog;
 pub const ArenaManifest = @import("resources/arena_manifest.zig").ArenaManifest;
 
 pub const Player = @import("core/player/player.zig").Player;
@@ -31,6 +32,7 @@ pub const SpritePosition = @import("sprite/sprite_position.zig").SpritePosition;
 pub const SpritePlacement = @import("sprite/sprite_placement.zig").SpritePlacement;
 
 test {
+    _ = @import("app/arena_menu.zig");
     _ = @import("resources/level_parser.zig");
     _ = @import("sprite/sprite_facing.zig");
     _ = @import("sprite/animation_system.zig");

@@ -1,31 +1,38 @@
 .{
-    // Las coordenadas están expresadas en celdas del mapa.
-    // El centro de la celda (1, 1), por ejemplo, es (1.5, 1.5).
+    // X/Y identifican celdas del TXT. Las instancias se colocan en el centro
+    // sumando 0.5, mientras Z expresa altura en unidades de muro.
     .objects = .{
-        .{ .id = "tree_northwest_01", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 1.5 } },
-        .{ .id = "tree_northwest_02", .sprite = "snow_tree", .position = .{ .x = 2.5, .y = 1.5 } },
-        .{ .id = "tree_northeast_01", .sprite = "snow_tree", .position = .{ .x = 22.5, .y = 1.5 } },
-        .{ .id = "tree_northeast_02", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 1.5 } },
-        .{ .id = "tree_northwest_03", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 2.5 } },
-        .{ .id = "tree_northeast_03", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 2.5 } },
-        .{ .id = "tree_northwest_04", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 3.5 } },
-        .{ .id = "tree_northeast_04", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 3.5 } },
+        // Princess Towers.
+        .{ .id = "princess_tower_left_north", .sprite = "princess_tower", .position = .{ .x = 7.5, .y = 3.5 } },
+        .{ .id = "princess_tower_left_south", .sprite = "princess_tower", .position = .{ .x = 7.5, .y = 11.5 } },
+        .{ .id = "princess_tower_right_north", .sprite = "princess_tower", .position = .{ .x = 17.5, .y = 3.5 } },
+        .{ .id = "princess_tower_right_south", .sprite = "princess_tower", .position = .{ .x = 17.5, .y = 11.5 } },
 
-        .{ .id = "crystal_northwest", .sprite = "blue_crystal", .position = .{ .x = 5.5, .y = 3.5 } },
-        .{ .id = "crystal_northeast", .sprite = "blue_crystal_alt", .position = .{ .x = 19.5, .y = 3.5 } },
-        .{ .id = "crystal_southwest", .sprite = "blue_crystal_alt", .position = .{ .x = 5.5, .y = 14.5 } },
-        .{ .id = "crystal_southeast", .sprite = "blue_crystal", .position = .{ .x = 19.5, .y = 14.5 } },
+        // King Towers / Tower Skin.
 
-        // Enemigos animados. Por ahora son visuales: no se mueven ni colisionan.
-        .{ .id = "mini_pekka_01", .kind = .enemy, .sprite = "mini_pekka", .position = .{ .x = 11.5, .y = 14.5 } },
-        .{ .id = "royal_giant_01", .kind = .enemy, .sprite = "royal_giant", .position = .{ .x = 13.5, .y = 14.5 } },
-        .{ .id = "mega_minion_01", .kind = .enemy, .sprite = "mega_minion", .position = .{ .x = 12.5, .y = 12.5, .z = 0.8 } },
+        .{ .id = "king_tower_left_south", .sprite = "tower_skin", .position = .{ .x = 3.5, .y = 7.5 } },
+        .{ .id = "king_tower_right_north", .sprite = "tower_skin", .position = .{ .x = 21.5, .y = 7.5 } },
 
-        .{ .id = "tree_southwest_01", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 15.5 } },
-        .{ .id = "tree_southeast_01", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 15.5 } },
-        .{ .id = "tree_southwest_02", .sprite = "snow_tree", .position = .{ .x = 1.5, .y = 16.5 } },
-        .{ .id = "tree_southwest_03", .sprite = "snow_tree", .position = .{ .x = 2.5, .y = 16.5 } },
-        .{ .id = "tree_southeast_02", .sprite = "snow_tree", .position = .{ .x = 22.5, .y = 16.5 } },
-        .{ .id = "tree_southeast_03", .sprite = "snow_tree", .position = .{ .x = 23.5, .y = 16.5 } },
+        // Elementos del entorno.
+        .{ .id = "objective_torch", .sprite = "antorcha", .position = .{ .x = 23.5, .y = 6.5 } },
+        .{ .id = "north_waterfall", .sprite = "cascada", .position = .{ .x = 12.5, .y = 1.5 } },
+
+        // Los árboles nacen sobre el muro perimetral para que su tronco no sea
+        // ocultado por la pared y la copa sobresalga hacia el cielo.
+        .{ .id = "snow_tree_northwest", .sprite = "arbol_nevado", .position = .{ .x = 5.5, .y = 0.5, .z = 1.0 } },
+        .{ .id = "snow_tree_northeast", .sprite = "arbol_nevado", .position = .{ .x = 19.5, .y = 0.5, .z = 1.0 } },
+        .{ .id = "snow_tree_southwest", .sprite = "arbol_nevado", .position = .{ .x = 5.5, .y = 18.5, .z = 1.0 } },
+        .{ .id = "snow_tree_southeast", .sprite = "arbol_nevado", .position = .{ .x = 19.5, .y = 18.5, .z = 1.0 } },
+
+        .{ .id = "crystal_northwest", .sprite = "cristal", .position = .{ .x = 11.5, .y = 3.5 } },
+        .{ .id = "crystal_northeast", .sprite = "cristal2", .position = .{ .x = 13.5, .y = 3.5 } },
+        .{ .id = "crystal_center_left", .sprite = "cristal2", .position = .{ .x = 11.5, .y = 9.5 } },
+        .{ .id = "crystal_center_right", .sprite = "cristal", .position = .{ .x = 13.5, .y = 9.5 } },
+
+        // Enemigos animados cerca del spawn P=(12,17). Continúan siendo
+        // visuales: todavía no se mueven ni participan en colisiones.
+        .{ .id = "mini_pekka_01", .kind = .enemy, .sprite = "mini_pekka", .position = .{ .x = 5.5, .y = 10.0 } },
+        .{ .id = "royal_giant_01", .kind = .enemy, .sprite = "royal_giant", .position = .{ .x = 9.5, .y = 10.0 } },
+        .{ .id = "mega_minion_01", .kind = .enemy, .sprite = "mega_minion", .position = .{ .x = 8.5, .y = 10.5, .z = 0.8 } },
     },
 }

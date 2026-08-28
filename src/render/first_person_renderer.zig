@@ -111,13 +111,17 @@ fn renderFloorAndCeiling(
             const world_y = player.y + sin_ray * distance;
             const cell_x: i32 = @intFromFloat(@floor(world_x / tile));
             const cell_y: i32 = @intFromFloat(@floor(world_y / tile));
-            const is_river = if (map.getCell(cell_x, cell_y)) |cell| cell.kind == .river else false;
+            const cell_kind = if (map.getCell(cell_x, cell_y)) |cell| cell.kind else .empty;
 
-            const color = if (is_river) blk: {
-                const tex_x = wrapTexCoord(world_x, tile, river_width);
-                const tex_y = wrapTexCoord(world_y, tile, river_height);
-                break :blk river.getColor(tex_x, tex_y);
-            } else Palette.floor_3d;
+            const color = switch (cell_kind) {
+                .river => blk: {
+                    const tex_x = wrapTexCoord(world_x, tile, river_width);
+                    const tex_y = wrapTexCoord(world_y, tile, river_height);
+                    break :blk river.getColor(tex_x, tex_y);
+                },
+                .bridge_floor => Palette.bridge_floor_3d,
+                else => Palette.floor_3d,
+            };
             framebuffer.drawPixel(.{ .x = screen_x, .y = floor_y }, color);
         }
 
