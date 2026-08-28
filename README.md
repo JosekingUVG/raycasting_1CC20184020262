@@ -5,10 +5,10 @@ A raycasting engine and visualizer written in Zig that renders a 3D first-person
 ## Demo
 
 
-- [Enlace_de_youtube](https://youtu.be/cgd9FO5qfwo)
-- [Video del funcionamiento](docs/Grabación%20de%20pantalla%202026-08-27%20142713.mp4)
+- [Enlace_de_youtube](https://youtu.be/C9ol85BkrUM)
+- [Video del funcionamiento](docs/video_funcion.mp4)
 <p align="center">
-  <img src="docs/Grabación de pantalla 2026-08-27 142713.mp4" width="700">
+  <img src="docs/video_funcion.mp4" width="700">
 </p>
 
 ---

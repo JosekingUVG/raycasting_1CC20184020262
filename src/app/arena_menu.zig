@@ -1,5 +1,9 @@
 const std = @import("std");
 
+// ArenaMenu es un struct que representa el estado de la arena seleccionable
+// en el menú de selección de arenas. Contiene información sobre si el menú está abierto,
+//qué arena está actualmente seleccionada y cualquier error de carga que pueda haber ocurrido al intentar cargar
+// la arena seleccionada.
 pub const ArenaMenu = struct {
     is_open: bool = false,
     selected_index: usize = 0,

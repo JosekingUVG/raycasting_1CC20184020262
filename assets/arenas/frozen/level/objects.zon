@@ -27,8 +27,8 @@
 
         // Enemigos animados cerca del spawn P=(12,17). Continúan siendo
         // visuales: todavía no se mueven ni participan en colisiones.
-        .{ .id = "mini_pekka_01", .kind = .enemy, .sprite = "mini_pekka", .position = .{ .x = 11.5, .y = 9.0 } },
+        .{ .id = "mini_pekka_01", .kind = .enemy, .sprite = "mini_pekka", .position = .{ .x = 9.5, .y = 9.0 } },
         .{ .id = "royal_giant_01", .kind = .enemy, .sprite = "royal_giant", .position = .{ .x = 13.5, .y = 9.0 } },
-        .{ .id = "mega_minion_01", .kind = .enemy, .sprite = "mega_minion", .position = .{ .x = 12.5, .y = 9.5, .z = 0.8 } },
+        .{ .id = "mega_minion_01", .kind = .enemy, .sprite = "mega_minion", .position = .{ .x = 12.5, .y = 7.5, .z = 0.8 } },
     },
 }
